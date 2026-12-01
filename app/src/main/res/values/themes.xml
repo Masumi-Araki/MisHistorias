@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.MisHistorias" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/piel</item>
+        <!-- que el celular no le cambie los colores solo, el modo oscuro lo hago yo -->
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+    </style>
+</resources>
