@@ -117,6 +117,7 @@ fun PantallaAjustes(nav: NavController) {
                         }
                     }
                 }
+                SeccionContador() // la opcion del contador
                 FilaAjuste("Ayuda", ayuda, { ayuda = true }) {
                     IconoNegro(R.drawable.ic_ayuda, null, Modifier.size(46.dp))
                 }

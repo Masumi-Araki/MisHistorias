@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity() {
             requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         }
         Preferencias.cargar(this)
+        Recordatorios.activar(this) // recordatorio cada 5 minutos (notificacion del celular)
         // la barra de arriba transparente para que se vea la piel atras
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),

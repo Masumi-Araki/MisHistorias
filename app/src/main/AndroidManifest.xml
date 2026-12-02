@@ -5,6 +5,12 @@
     <!-- la camara es opcional, si no tiene igual se puede escoger de la galeria -->
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
+    <!-- para el recordatorio cada 5 minutos -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -37,6 +43,19 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/rutas_fotos" />
         </provider>
+
+        <!-- el recordatorio: la alarma que manda la notificacion y la que la vuelve a programar al prender el celular -->
+        <receiver
+            android:name=".AlarmaRecordatorio"
+            android:exported="false" />
+        <receiver
+            android:name=".ArranqueCelular"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>
